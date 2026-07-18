@@ -13,7 +13,7 @@ What this script does:
   4. Compares 3 model variants:
        (a) Keystroke-only baseline
        (b) Mouse-only baseline
-       (c) Multi-modal (your full CAE model)
+       (c) Multi-modal ( full CAE model)
   5. Plots: ROC curve, training curves, confusion matrix
   6. Saves trained model weights
 
