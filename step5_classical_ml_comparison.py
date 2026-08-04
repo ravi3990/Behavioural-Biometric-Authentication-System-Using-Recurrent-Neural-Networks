@@ -1,7 +1,7 @@
 """
-============================================================
+
 STEP 5 — Classical ML Comparison Models (Random Forest / XGBoost)
-============================================================
+
 Purpose: An independent, non-deep-learning comparison model to test
 against the LSTM baselines from Step 4. Uses the SAME leakage-safe
 data splits produced by Step 3, so results are directly comparable.
@@ -19,7 +19,7 @@ Outputs:
   models/results_summary.csv       (merged with Step 4's LSTM results)
 
 Install: pip install scikit-learn xgboost joblib
-============================================================
+
 """
 
 from __future__ import annotations
