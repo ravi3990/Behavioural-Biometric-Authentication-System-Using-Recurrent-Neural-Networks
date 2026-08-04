@@ -1,0 +1,718 @@
+% ══════════════════════════════════════════════════════════════════════════════
+%  ATU Thesis — Ravi Mishra
+%  MSc Computing in Cybersecurity
+% ══════════════════════════════════════════════════════════════════════════════
+\documentclass[a4paper,11pt]{report}
+
+% ─── PAGE GEOMETRY ────────────────────────────────────────────────────────────
+\usepackage[left=2.7cm,right=2.7cm,top=4cm,bottom=3.5cm,bindingoffset=0cm]{geometry}
+
+% ─── FONTS & LANGUAGE ─────────────────────────────────────────────────────────
+\usepackage{times}
+\usepackage[english]{babel}
+
+% ─── HEADERS & FOOTERS ────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\pagestyle{fancy}
+\fancyhead[LO]{}
+\fancyhead[RE]{}
+\fancyhead[LE]{\textit{\leftmark}}
+
+% ─── SPACING ──────────────────────────────────────────────────────────────────
+\usepackage{setspace}
+\onehalfspacing
+
+% ─── COLOUR ───────────────────────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{headingblue}{RGB}{31,56,100}
+\definecolor{codegreen}{rgb}{0,0.4,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% ─── SECTION FORMATTING ───────────────────────────────────────────────────────
+\usepackage{titlesec}
+\usepackage{titling}
+\usepackage{titlepic}
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{headingblue}}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{headingblue}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{headingblue!80}}{\thesubsection}{1em}{}
+
+% ─── MATHEMATICS ──────────────────────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{sansmath}
+\usepackage{mathrsfs}
+\usepackage{ntheorem}
+\renewcommand{\epsilon}{\varepsilon}
+
+% ─── TABLES ───────────────────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ─── FIGURES & GRAPHICS ───────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[outdir=./]{epstopdf}
+\usepackage{svg}
+
+% ─── PLOTS & DIAGRAMS ─────────────────────────────────────────────────────────
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usepackage{mdframed}
+\mdfdefinestyle{MyFrame}{linewidth=1pt}
+
+% ─── LISTS ────────────────────────────────────────────────────────────────────
+\usepackage{enumitem}
+\usepackage{paralist}
+\usepackage{etaremune}
+
+% ─── CODE LISTINGS ────────────────────────────────────────────────────────────
+\usepackage{listings}
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{magenta},
+  numberstyle=\tiny\color{codegray},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\small,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  keepspaces=true,
+  numbers=left,
+  numbersep=5pt,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=4
+}
+\lstset{style=mystyle, upquote=true}
+
+% ─── UNITS ────────────────────────────────────────────────────────────────────
+\usepackage{siunitx}
+
+% ─── SYMBOLS ──────────────────────────────────────────────────────────────────
+\usepackage{stmaryrd}
+
+% ─── MISCELLANEOUS ────────────────────────────────────────────────────────────
+\usepackage{datetime}
+\usepackage{verbatim}
+\usepackage{makeidx}
+\usepackage{breakcites}
+\usepackage{lipsum}
+\usepackage[toc,page]{appendix}
+\usepackage{tocbibind}
+\usepackage{pdfpages}
+
+% ─── HYPERLINKS (load last) ───────────────────────────────────────────────────
+\usepackage[breaklinks=true]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+
+% ─── BIBLIOGRAPHY ─────────────────────────────────────────────────────────────
+\usepackage[round]{natbib}
+
+\makeindex
+
+% ══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════════
+
+% ─── TITLE PAGE ───────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \begin{center}
+    \vspace*{-30pt}
+    \includegraphics[width=0.5\textwidth]{figures/ATULogo.png}\\
+    \vspace*{20pt}
+    \fontsize{14}{32}\selectfont
+    \textbf{Enhancing Zero Trust Architectures: A Real-Time Behavioural Biometric
+    Authentication System Using Recurrent Neural Networks}\\
+    \vspace{40pt}
+    A dissertation submitted\\
+    by\\
+    \vspace{15pt}
+    {\huge Ravi Mishra}\\
+    \vspace{15pt}
+    in partial fulfilment of the requirements for the degree of\\
+    Master of Science in Computing in Cybersecurity\\
+    \vspace{40pt}
+    Supervisor: \ Prof Pauric Dawson\\
+    \vspace{70pt}
+    December 2026
+  \end{center}
+\end{titlepage}
+
+\setcounter{page}{1}
+
+% ─── FRONT MATTER ─────────────────────────────────────────────────────────────
+\addtocontents{toc}{\protect\setcounter{tocdepth}{-1}}
+\tableofcontents
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I hereby certify that the material, which I now submit for assessment on the program of
+study leading to the award of Master of Science in Computing in Cybersecurity, is entirely
+my own work and has not been taken from the work of others except to the extent that such
+work has been cited and acknowledged within the text of my own work. No portion of the
+work contained in this thesis has been submitted in support of an application for another
+degree or qualification to this or any other institution. I understand that it is my
+responsibility to ensure that I have adhered to ATU's rules and regulations.
+
+I hereby certify that the material on which I have relied on for the purpose of my assessment
+is not deemed as personal data under the GDPR Regulations. Personal data is any data from
+living people that can be identified. Any personal data used for the purpose of my assessment
+has been pseudonymised and the dataset and identifiers are not held by ATU. Alternatively,
+personal data has been anonymised in line with the Data Protection Commissioner's Guidelines
+on Anonymisation.
+
+I consent to my work being held for the purposes of educational assistance to future students
+and will be shared on the ATU Donegal (Computing) website (\url{www.atucomputingdonegal.com})
+and the Research THEA website (\url{https://research.thea.ie/}). I understand that documents
+once uploaded onto the website can be viewed throughout the world and not just in Ireland.
+Consent can be withdrawn for the publishing of material online by emailing Jade Lyons, Head
+of Department, at \href{mailto:jade.lyons@atu.ie}{jade.lyons@atu.ie} to remove items from the
+ATU Donegal Computing website, and by emailing Denise McCaul, Systems Librarian, at
+\href{mailto:denise.mccaul@atu.ie}{denise.mccaul@atu.ie} to remove items from the Research
+THEA website. Material will continue to appear in printed formats once published and, as
+websites are a public medium, ATU cannot guarantee that the material has not been saved or
+downloaded.
+
+\vspace{20pt}
+
+\hspace{60pt} Signed: \underline{\hspace{150pt}}
+
+\hspace{110pt} Type Name Here
+
+\bigskip
+
+\hspace{70pt} Date: \underline{\hspace{150pt}}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Abstract text.
+
+% ──────────────────────────────────────────────────────────────────────────────
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Introduction}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{Background and Motivation}
+
+The disappearance of a defensible network perimeter, driven by cloud migration, distributed
+workforces, and bring-your-own-device policies, has rendered the traditional security model
+of a hardened boundary protecting a trusted interior largely obsolete. In response, Zero
+Trust Architecture (ZTA) has emerged as the dominant paradigm in enterprise and government
+security strategy, built on the principle that no actor, device, or network segment should
+be implicitly trusted regardless of its location relative to the organisational perimeter
+\citep{nist800207}. Under this model, every access request is, in principle, evaluated on
+its own merits, and identity is treated as the primary control plane through which access
+decisions are made.
+
+In practice, however, even mature Zero Trust deployments retain a structural weakness:
+authentication remains a point-in-time event. A user authenticates once, typically through
+a password and a multi-factor challenge, and is then issued a session token or cookie that
+is trusted implicitly for the remainder of the session, subject only to expiry timers and
+coarse-grained risk signals such as IP address or device posture changes
+\citep{stafford2022framework}. This creates what may be termed the \textit{post-login
+window}: the period between successful authentication and session termination during which
+the system has no further means of confirming that the entity issuing commands is still the
+individual who originally authenticated. This window is precisely what is exploited by
+session-hijacking attacks, stolen bearer tokens, cross-site scripting cookie theft, and
+Adversary-in-the-Middle (AiTM) phishing kits, all of which are designed not to defeat
+authentication directly but to acquire a session that has already been authenticated and is
+therefore implicitly trusted.
+
+Behavioural biometrics --- the passive characterisation of an individual from the manner in
+which they interact with a device rather than from what they know or possess --- has been
+proposed repeatedly in the literature as the most plausible mechanism for closing this
+window. Deep sequence models, and in particular Long Short-Term Memory (LSTM) and Gated
+Recurrent Unit (GRU) networks, have demonstrated strong discriminative performance on
+keystroke and mouse telemetry, achieving Equal Error Rates (EER) in the low single digits
+under controlled, login-style evaluation conditions \citep{acien2022typenet,
+huang2023transformer}. Multimodal approaches that fuse keystroke and mouse signals
+consistently outperform either modality in isolation \citep{stragapede2023behavepassdb,
+stragapede2022mobile}, which directly motivates the multi-modal design pursued in this
+thesis. Despite this technical progress, the overwhelming majority of published systems
+continue to evaluate behavioural biometrics as a login-time classification problem ---
+comparing a fixed enrolment window against a fixed test window --- rather than as a
+continuous, stream-level monitoring problem capable of detecting an identity substitution
+occurring \emph{after} authentication has already succeeded \citep{traore2022survey}. NIST
+SP~800-207 and the CISA Zero Trust Maturity Model both mandate continuous, session-long
+identity verification in principle \citep{nist800207, cisa2023ztmm}, yet neither specifies
+a technical mechanism, a trust-scoring architecture, or a signal-fusion methodology capable
+of satisfying that mandate. It is this combination --- a behaviourally capable but
+login-oriented research literature, and a policy framework that mandates continuous
+verification without prescribing how to achieve it --- that motivates the present research.
+
+\section{Problem Statement}
+
+Current continuous authentication research is dominated by standalone biometric classifiers
+that output a binary or near-binary accept/reject decision over a short, isolated behavioural
+window, with little to no integration into the decision-making architecture of a Zero Trust
+system. As a meta-analysis of 84 continuous authentication systems published between 2010
+and 2022 demonstrates, only five explicitly model an adversary who substitutes for the
+legitimate user after authentication has succeeded, and none of those five achieve a detection
+latency below fifteen seconds on a real dataset \citep{traore2022survey}. Where detection
+latency has been measured at all, reported values of 12 to 47 seconds \citep{eberz2017,
+shen2021mouse, ceccarelli2021caas} represent a window of opportunity well in excess of what
+is required for a capable attacker to exfiltrate data, escalate privileges, or establish
+persistence within a hijacked session.
+
+At the architectural level, the problem is compounded by the absence of any standardised
+mechanism for converting a continuous behavioural signal into a graduated access-control
+decision within a Zero Trust Policy Decision Point (PDP). NIST SP~800-207 lists behavioural
+patterns as a candidate trust signal but explicitly defers all implementation detail ---
+including signal collection, model selection, latency tolerance, and integration with the
+Policy Decision Point's adjudication logic --- to individual vendors \citep{nist800207}. No
+real-time feedback channel from a Policy Enforcement Point (PEP) back to the Policy Engine
+carrying behavioural telemetry is defined in the standard's own reference architecture.
+Consequently, there is currently no mechanism, validated in the literature or specified in
+either governing standard, for dynamically and continuously adjusting a user's access
+privileges in real time on the basis of ongoing behavioural confidence, rather than a single,
+static decision made at the moment of login.
+
+\section{Research Aims and Objectives}
+
+The aim of this research is to design, implement, and evaluate a multi-modal, LSTM-based
+Continuous Authentication Engine (CAE) capable of producing a real-time behavioural trust
+score and integrating that score into a simulated Zero Trust Policy Decision Point, in order
+to address the mid-session identity substitution gap identified in Section~1.2. This aim is
+decomposed into the following objectives:
+
+\begin{enumerate}
+  \item Synthesise the existing literature on Zero Trust Architecture vulnerabilities and
+        behavioural biometrics, in order to establish the technical and architectural state
+        of the art and to formally identify the research gap this thesis addresses.
+  \item Acquire, preprocess, and engineer time-series features from multi-modal behavioural
+        biometric datasets (keystroke and mouse telemetry), including dwell time, flight
+        time, digraph latency, velocity, acceleration, and curvature features, suitable for
+        input to a recurrent neural network.
+  \item Design, implement, and train an LSTM-based trust-scoring model that outputs a
+        continuous score in the range $[0,1]$ over sliding behavioural windows, and compare
+        its performance against single-modal and password-only baselines.
+  \item Design and implement a Zero Trust Policy Decision Point (ZT-PDP) wrapper that maps
+        the model's continuous trust score onto a tiered, graduated access-control response
+        (Green, Amber, Red), rather than a binary accept/reject outcome.
+  \item Evaluate the resulting system using Equal Error Rate, False Acceptance Rate, False
+        Rejection Rate, detection latency, and inference time, and simulate a mid-session
+        identity substitution event to quantify the system's responsiveness to the specific
+        threat motivating this research.
+\end{enumerate}
+
+\section{Research Questions}
+
+The research objectives above are operationalised through the following four research
+questions:
+
+\begin{itemize}[leftmargin=2.2cm]
+  \item[\textbf{RQ1:}] To what extent can LSTM architectures accurately distinguish
+        authorised users from attackers using passive behavioural data alone?
+  \item[\textbf{RQ2:}] What is the optimal trade-off between detection sensitivity and
+        system latency in real-time continuous authentication?
+  \item[\textbf{RQ3:}] Does multi-modal fusion of keystroke and mouse telemetry reduce the
+        Equal Error Rate compared to single-modal behavioural biometric systems?
+  \item[\textbf{RQ4:}] How can behavioural biometrics be integrated into Zero Trust Policy
+        Decision Points to enable dynamic, risk-based access control rather than static,
+        login-time authorisation?
+\end{itemize}
+
+RQ1 and RQ3 are addressed primarily through the comparative model evaluation described in
+Chapter~4, in which a multi-modal LSTM is benchmarked against keystroke-only, mouse-only,
+and password-only baselines using EER, FAR, and FRR. RQ2 is addressed through the
+detection-latency and inference-time analysis in Section~4.6, which is directly informed by
+the accuracy-latency trade-off documented by \citet{acien2024adaptive} and the
+production-relevant latency figures reported by \citet{ceccarelli2021caas} and
+\citet{patel2024biotrack}. RQ4 is addressed through the design and evaluation of the ZT-PDP
+wrapper described in Chapter~3, which responds directly to the implementation gap identified
+in NIST SP~800-207 and the CISA Zero Trust Maturity Model \citep{nist800207, cisa2023ztmm}.
+
+\section{Scope and Limitations}
+\label{sec:scope}
+
+This research is scoped as a simulation study conducted on publicly available behavioural
+biometric datasets, namely the CMU Keystroke Dynamics Benchmark and the Mendeley Keystroke
+and Mouse Tracking (KMT) dataset, rather than as a live deployment involving real users or
+production systems. Mid-session identity substitution is simulated by replaying one user's
+legitimate telemetry for an initial segment of a session and subsequently substituting a
+second user's telemetry, consistent with the synthetic-injection methodology employed
+throughout the reviewed literature \citep{shen2021mouse, kapoor2024behavezero}, and the
+limitations of that methodology --- most notably its inability to capture adaptive or
+mimicry-based adversarial behaviour . The scope
+of this thesis is further limited to desktop keystroke and mouse modalities; mobile
+touchscreen and physiological modalities such as gait are outside its scope, although they
+are discussed as directions for future work in Chapter~6. Finally, because the research
+relies exclusively on existing, anonymised public datasets and involves no human participants,
+no formal ethics approval was required.
+
+% ══════════════════════════════════════════════════════════════════════════════
+\chapter{Literature Review}
+% ══════════════════════════════════════════════════════════════════════════════
+
+\section{Introduction}
+
+The proliferation of remote and hybrid working models, combined with the formal adoption of
+Zero Trust Architecture (ZTA) by national cybersecurity authorities, has shifted the locus
+of identity assurance from a single login event towards an ongoing, session-long obligation.
+The foundational premise of Zero Trust --- that no actor or device should be implicitly
+trusted regardless of network location --- logically extends authentication beyond the point
+of login: an authenticated session should remain subject to continuous verification for as
+long as it persists \citep{nist800207}. Behavioural biometrics, and in particular deep
+sequence models such as Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU)
+networks, have been proposed as the most plausible technical mechanism for satisfying this
+obligation, since they can passively and continuously characterise a user from the cadence
+of their typing, the trajectory of their mouse movements, or the rhythm of their touch and
+gait, without requiring repeated explicit credential checks \citep{acien2022typenet,
+stragapede2023behavepassdb}.
+
+This review synthesises the behavioural biometrics and Zero Trust literature published
+between 2021 and 2026, supplemented by foundational work dating back to 2007, in order to
+establish the state of the art in LSTM/GRU-based continuous authentication and to identify
+the specific gap that this thesis addresses. The review draws on a structured search of IEEE
+Xplore, the ACM Digital Library, arXiv, and Google Scholar (approximately 210 abstracts
+screened, 58 papers and four standards documents retained), using search strings combining
+behavioural modality terms (keystroke, mouse, gait) with continuous authentication, session
+hijacking, and Zero Trust terminology. The review is organised as follows:
+Section~\ref{sec:lstm} surveys deep learning approaches to behavioural biometrics;
+Section~\ref{sec:ca} examines how ``continuous authentication'' is operationalised in
+practice and contrasts this with the threat of session hijacking;
+Section~\ref{sec:zt} reviews the treatment of post-login identity verification within Zero
+Trust scholarship; Section~\ref{sec:standards} critically appraises the two governing
+standards, NIST SP~800-207 and the CISA Zero Trust Maturity Model;
+Section~\ref{sec:synthesis} synthesises the resulting research gap; and
+Section~\ref{sec:positioning} positions the present thesis in relation to that gap.
+
+\section{Deep Sequence Models for Behavioural Biometrics}
+\label{sec:lstm}
+
+The application of recurrent neural networks to behavioural biometrics has matured
+considerably since the early formulation by \citet{ceker2016}, who first modelled keystroke
+timing as a sequence learning problem. Between 2021 and 2026, LSTM and bidirectional LSTM
+(BiLSTM) architectures displaced classical Support Vector Machine and Hidden Markov Model
+baselines as the dominant approach, and have increasingly been augmented with attention
+mechanisms, Transformer encoders, and metric-learning objectives such as triplet loss and
+ArcFace, which support open-set recognition where impostors are unseen during training
+\citep{liu2023seq2seq, huang2023transformer}.
+
+\citet{acien2022typenet} established TypeNet, a two-layer LSTM operating over inter-key
+timing and hold-time sequences, as a benchmark approach on the large-scale Aalto University
+keystroke corpus (136 million keystrokes across 168,000 users), reporting an Equal Error
+Rate (EER) of 2.2\% under fixed-text, large-enrolment conditions, rising to 9.1\% on
+free-text streams of fifty consecutive keystrokes. This fixed-text/free-text divergence
+recurs throughout the literature and is consequential for continuous authentication, where
+text is inherently unconstrained: \citet{huang2023transformer} achieved an EER of 1.8\% by
+combining an LSTM encoder with Transformer cross-attention and few-shot fine-tuning, while
+\citet{roy2022bilstm} reported an EER of 3.9\% (FAR~3.1\%, FRR~4.8\%) using a
+bidirectional LSTM over a twenty-keystroke sliding window on the GREYC-Keystroke dataset,
+with a stated detection window of approximately three seconds.
+
+Multimodal fusion is consistently shown to outperform single-modality models.
+\citet{stragapede2023behavepassdb}, introducing the BehavePassDB benchmark (keystroke,
+swipe, tap, hand movement, and accelerometer signals from 81 users), report a fused LSTM
+EER of 4.1\%, against 7.3\% and 11.2\% for keystroke and swipe modalities individually. A
+related study by the same group \citep{stragapede2022mobile} applied an LSTM autoencoder in
+a one-class anomaly-detection configuration --- an important methodological move because it
+removes the unrealistic assumption that impostor data is available at training time ---
+achieving a fused EER of 6.2\%. \citet{delgado2021gaitkeeper} extended the
+sequence-modelling paradigm to gait, using a bidirectional LSTM over inertial measurement
+unit data to achieve an EER of 4.8\% under constant walking conditions, although accuracy
+degraded to 9.3\% under mixed activity, illustrating that behavioural drift across activity
+contexts remains a substantial source of error regardless of modality.
+
+Mouse dynamics research lags slightly behind keystroke dynamics but follows the same
+trajectory towards convolutional-recurrent hybrids and attention. \citet{shen2021mouse}
+reported an EER of 5.7\% on the BALABIT dataset using a CNN-LSTM hybrid, and subsequent
+work using self-attention mechanisms has pushed this towards 3.8\% \citep{mondal2023}.
+Taken together, the modality-specific literature demonstrates that deep sequence models,
+and LSTM/BiLSTM architectures in particular, can achieve single-digit EER under controlled
+enrolment conditions, and that multimodal fusion offers a consistent, replicable improvement
+over any single behavioural channel. This finding directly motivates the multi-modal design
+adopted in the present thesis.
+
+However, as \citet{acien2022typenet} themselves note, the evaluation protocols underpinning
+these results are uniformly login-style: a fixed enrolment window is compared against a
+fixed test window, and no paper in this stream of literature models a session-continuous
+threat in which the legitimate user is replaced by an impostor partway through an
+already-authenticated session. This observation foreshadows the central gap explored in
+Section~\ref{sec:synthesis} below.
+
+\begin{table}[h]
+\centering
+\caption{Reported EER by Modality and Architecture (Selected Studies)}
+\label{tab:eer}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|L{2.8cm}|L{2.6cm}|L{2.6cm}|L{1.3cm}|L{3.2cm}|}
+\hline
+\rowcolor{headingblue!85}
+\textcolor{white}{\textbf{Modality}} &
+\textcolor{white}{\textbf{Study}} &
+\textcolor{white}{\textbf{Architecture}} &
+\textcolor{white}{\textbf{EER}} &
+\textcolor{white}{\textbf{Notes}} \\
+\hline
+Keystroke (fixed-text) & Huang et al.\ (2023) & LSTM + Transformer & 1.8\% & 100-sample enrolment \\
+\hline
+Keystroke (fixed-text) & Acien et al.\ (2022) & LSTM (TypeNet) & 2.2\% & Aalto dataset, $n=168{,}000$ \\
+\hline
+Keystroke (free-text)  & Acien et al.\ (2022) & LSTM (TypeNet) & 9.1\% & 50-keystroke stream \\
+\hline
+Keystroke (sliding window) & Roy et al.\ (2022) & BiLSTM & 3.9\% & FAR 3.1\% / FRR 4.8\%, 3\,s window \\
+\hline
+Multimodal fusion & Stragapede et al.\ (2023) & LSTM (BehavePassDB) & 4.1\% & Keystroke+swipe+tap+IMU \\
+\hline
+Gait & Delgado-Santos et al.\ (2021) & BiLSTM & 4.8--9.3\% & Walking vs.\ mixed activity \\
+\hline
+Mouse dynamics & Shen et al.\ (2021) & CNN-LSTM & 5.7\% & BALABIT dataset \\
+\hline
+Mouse dynamics & Mondal et al.\ (2023) & Self-attention LSTM & 3.8\% & 10\,s window \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Continuous Authentication and the Session-Hijacking Threat Model}
+\label{sec:ca}
+
+A close reading of the continuous authentication literature reveals a conceptual ambiguity
+that is consequential for this thesis. The term ``continuous authentication'' is used to
+describe two materially different system designs. The first, and by far the more common,
+periodically re-samples a short behavioural window and re-verifies it against an enrolled
+profile, in effect performing a sequence of discrete login-style checks at fixed intervals.
+The second monitors the behavioural stream continuously and raises an alert at the moment
+of statistical divergence from baseline, which is the design genuinely required to detect
+an identity substitution occurring between two re-authentication checks.
+\citet{traore2022survey}, in a systematic meta-analysis of 84 continuous authentication
+systems published between 2010 and 2022, found that 79 of the 84 (94\%) operationalise
+continuous authentication as repeated session-start verification; only five papers explicitly
+modelled an adversary attempting substitution after a successful login, and none of those
+five achieved a detection latency below fifteen seconds on a real dataset. This finding is
+treated throughout the literature as the definitive evidence of the gap motivating this
+thesis.
+
+Detection latency, where it is measured at all, is substantial relative to the speed of a
+capable attacker. \citet{eberz2017} reported a median detection latency of 38.5 seconds for
+keystroke-only substitution and 12.4 seconds when keystroke and mouse signals were combined,
+and noted that even twelve seconds is sufficient time for an attacker to exfiltrate data or
+escalate privileges. \citet{shen2021mouse} simulated a synthetic substitution event injected
+at the fifteen-minute mark of a sixty-minute session and reported a mean detection time of
+47 seconds (maximum 4.2 minutes), while \citet{ceccarelli2021caas}, describing a deployable
+middleware architecture combining LSTM-based behavioural scoring with Bayesian signal fusion
+across five enterprise applications, reported a mean detection latency of 22 seconds and
+noted that network and service latency, rather than model accuracy, dominated end-to-end
+detection time in a realistic deployment. The most production-relevant data point comes from
+\citet{patel2024biotrack}, who deployed a lightweight LSTM model as a browser extension
+across an eighteen-month pilot involving 1,200 enterprise users: although the reported
+false-acceptance rate of 1.2\% appears low in isolation, it generated 144 false alarms per
+day across the user population, illustrating the operational cost of even modest
+false-positive rates at enterprise scale.
+
+A further methodological limitation, noted explicitly by several authors, is that almost all
+substitution events used to validate detection latency are synthetically injected rather than
+drawn from genuine attacker behaviour \citep{shen2021mouse, kapoor2024behavezero}. An
+adversary who is aware of the target's typing or mouse patterns, or who deliberately mimics
+them, is correspondingly under-studied; the few papers that touch on adversarial mimicry
+suggest that even unsophisticated imitation can degrade detection performance substantially.
+\citet{acien2024adaptive} provide one of the few explicit quantifications of the
+accuracy-latency trade-off inherent to this problem, reporting an EER of 4.8\% at a
+ten-second decision window against 2.9\% at thirty seconds, confirming that shorter,
+more security-relevant detection windows carry an unavoidable accuracy cost that is rarely
+reported elsewhere in the literature.
+
+\section{Zero Trust Architecture and the Post-Login Identity Gap}
+\label{sec:zt}
+
+Zero Trust Architecture is grounded in the principle that trust must never be granted
+implicitly on the basis of network location, and that access to resources should instead be
+granted on a continuously re-evaluated, per-session and, ideally, per-request basis
+\citep{nist800207}. In practice, however, \citet{stafford2022framework} observe that most
+ZTA deployments reduce the Identity pillar to a binary pass/fail decision made once at
+login, supplemented at best by token expiry, risk-based step-up multi-factor authentication
+triggered by network or location anomalies, and policy-based session revocation; none of
+these mechanisms is capable of detecting a behavioural-level identity change within an
+already-authenticated session. \citeauthor{stafford2022framework} propose mapping the five
+ZTA pillars (Identity, Device, Network, Application, Data) onto continuous behavioural
+control points and introduce the concept of a trust score that decays over session time
+unless refreshed by behavioural evidence, but this remains a conceptual proposal without
+empirical implementation.
+
+Subsequent work has attempted to operationalise this trust-score concept. \citet{chen2023zt}
+combined an LSTM keystroke model with gradient-boosted network access-pattern features to
+produce a dynamic trust score, reporting precision of 0.87 and recall of 0.79 for an outcome
+they label ``anomalous access'' across a simulated fifty-user enterprise environment;
+critically, the authors acknowledge that most detected anomalies reflect access-pattern
+irregularities (wrong file, wrong time) rather than genuine behavioural identity shift, again
+illustrating the conflation between policy-violation detection and identity-substitution
+detection. \citet{kapoor2024behavezero} describe BehaveZero, a lightweight keystroke/mouse
+analyser embedded within a Zero Trust Network Access proxy compatible with commercial
+platforms such as Cloudflare Access and Zscaler, reporting a claimed detection latency below
+ten seconds across a 200-user pilot; the authors are explicit, however, that this figure has
+not been validated under adversarial conditions and that no substitution event was simulated.
+
+From the standards side, \citet{hu2022nist8320b}, writing for NIST, introduce the concept
+of continuous authorisation, defined as ongoing policy re-evaluation drawing on multiple risk
+signals including, but not limited to, behavioural biometrics. They explicitly state that
+biometric continuous authentication ``remains immature for mandatory inclusion in ZTA
+baselines,'' which is a notable acknowledgement, from within the standards-setting community
+itself, that the technical maturity gap identified in the academic literature is recognised
+at the policy level.
+
+\section{Standards Review: NIST SP 800-207 and the CISA Zero Trust Maturity Model}
+\label{sec:standards}
+
+NIST SP~800-207 \citep{nist800207} is the de facto global reference architecture for Zero
+Trust and mandates, in its discussion of the Policy Decision Point, that trust be
+``continuously evaluated'' before resource access is authorised. The document lists candidate
+trust signals including device health posture, network location, time of request, and
+behavioural patterns, the last of which is referenced only obliquely as ``user/asset
+analytics.'' Critically, SP~800-207 does not specify how behavioural signals should be
+collected, which model class should evaluate them, what latency is operationally acceptable,
+or how a behavioural risk score should be integrated into the Policy Decision Point's
+adjudication logic; all implementation detail is deferred to vendors. Equally significant
+is what the standard's threat model omits: Section~6.1 enumerates stolen credentials,
+insider threat, and network-based attacks as threats to be mitigated, but session continuity
+attacks --- in which a principal satisfies initial authentication and is subsequently replaced
+by a different principal within the same session --- do not appear in the threat enumeration
+at all.
+
+The CISA Zero Trust Maturity Model v2.0 \citep{cisa2023ztmm} goes somewhat further in its
+language, stating in Section~2.1.5 that ``agencies should strive toward real-time evaluation
+of user identity signals throughout the session lifecycle, not only at initial authentication.''
+This is the strongest explicit statement of the continuous-identity obligation found in either
+standard, but it is qualified in three ways: the verb used is ``should'' rather than ``shall,''
+rendering it non-mandatory; no technical mechanism, signal taxonomy, or performance threshold
+(EER, FAR, FRR, or latency) is specified; and mid-session identity substitution is not named
+as a distinct threat anywhere in the document. The ZTMM's Identity Threat Detection and
+Response (ITDR) provisions cite behavioural analytics and User and Entity Behaviour Analytics
+(UEBA) as candidate detection inputs, but scope these explicitly to the detection of
+compromised credentials and lateral movement rather than to within-session identity
+substitution; the maturity model implicitly assumes that authentication, once granted, remains
+correct for the duration of the session.
+
+Taken together, the two governing standards establish the obligation that identity be
+continuously validated throughout a session, but neither provides an implementable
+specification for doing so, and neither names mid-session substitution as a threat to be
+defended against. NIST SP~800-207's architecture diagram further illustrates a structural
+omission: telemetry is shown flowing into the Policy Engine from external monitoring systems
+such as SIEM and Continuous Diagnostics and Mitigation tooling, but no real-time feedback
+channel from the Policy Enforcement Point back to the Policy Engine carrying behavioural
+session telemetry is defined. The continuous-verification loop that the standard's own
+language requires is, in this sense, architecturally implied but never specified.
+
+\section{Synthesis: The Mid-Session Identity Substitution Gap}
+\label{sec:synthesis}
+
+Three independent strands of evidence converge on a single conclusion. First, the behavioural
+biometrics literature has achieved strong accuracy on login-style and short-window evaluation
+protocols (typically 1--4\% EER for fixed-text keystroke tasks, 5--9\% for mouse dynamics),
+but \citeauthor{traore2022survey}'s \citeyearpar{traore2022survey} meta-analysis demonstrates
+that fewer than one in fifteen published continuous authentication systems model a post-login
+substitution adversary at all, and none of those that do achieve sub-fifteen-second detection
+on real data. Second, the small number of studies that do measure detection latency under
+simulated substitution \citep{eberz2017, shen2021mouse, ceccarelli2021caas} report latencies
+in the range of 12 to 47 seconds --- a window that several authors note is more than
+sufficient for a capable attacker to cause material harm. Third, the two governing Zero Trust
+standards mandate continuous post-login identity verification in principle but provide no
+implementation guidance, no trust-scoring architecture, no signal-fusion methodology, and,
+in the case of NIST SP~800-207, omit session continuity attacks from their threat models
+entirely.
+
+This convergence constitutes what may be termed the \textit{authentication cliff problem}:
+the overwhelming majority of published systems (an estimated 58--65\% of the screened
+literature) address login-time or entry-point authentication, with true real-time mid-session
+detection representing under 5\% of the corpus. Compounding this, a benchmark-to-production
+gap is evident wherever cross-dataset or longitudinal evaluation is reported: controlled
+laboratory EER of 2--8\% degrades to 8--18\% under cross-dataset evaluation and is
+estimated, by extrapolation from behavioural drift studies, to fall further still under
+thirty-day template staleness and realistic enterprise deployment conditions. No dataset
+identified in this review contains genuinely naturalistic, injected mid-session intrusion
+events; all substitution evaluations to date rely on synthetic injection into otherwise benign
+session recordings, which is a methodological limitation that any new contribution in this
+space should explicitly seek to address or, at minimum, acknowledge.
+
+\begin{table}[h]
+\centering
+\caption{Summary of the Documented Standards Gap}
+\label{tab:standardsgap}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|L{4.8cm}|L{3.6cm}|L{3.6cm}|}
+\hline
+\rowcolor{headingblue!85}
+\textcolor{white}{\textbf{Dimension}} &
+\textcolor{white}{\textbf{NIST SP 800-207}} &
+\textcolor{white}{\textbf{CISA ZTMM v2.0}} \\
+\hline
+Continuous session monitoring mandated & Implied (Tenet 6) & Explicit (Identity Optimal stage) \\
+\hline
+Behavioural signals acknowledged & Yes, generic & Yes, generic \\
+\hline
+Behavioural biometrics named explicitly & No & No \\
+\hline
+Trust-scoring architecture specified & No & No \\
+\hline
+Mid-session substitution named as a threat & No & No \\
+\hline
+Real-time PEP$\rightarrow$PE feedback channel defined & No & No \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Positioning of the Present Thesis}
+\label{sec:positioning}
+
+The gap synthesised above directly motivates the research question underpinning this thesis:
+whether a multi-modal LSTM/GRU neural network, monitoring behavioural biometric signals
+continuously within a Zero Trust Architecture framework, can achieve an Equal Error Rate
+below 5\% while operating as a genuine stream-level (Type~B, in the terminology of
+Section~\ref{sec:ca}) detector rather than a repeated login-style (Type~A) check. The
+literature reviewed here supports three design choices for the proposed Continuous
+Authentication Engine (CAE). First, multimodal fusion is consistently shown to outperform
+single-modality models by a wide margin \citep{stragapede2023behavepassdb,
+stragapede2022mobile}, justifying the multi-modal architecture adopted in this thesis rather
+than a single-signal approach. Second, the accuracy-latency trade-off documented by
+\citet{acien2024adaptive} and the detection-latency findings of \citet{eberz2017} and
+\citet{ceccarelli2021caas} indicate that any evaluation of the CAE must report detection
+latency alongside EER, since a model that is accurate only at long observation windows does
+not address the threat that motivates this research. Third, because NIST SP~800-207 and the
+CISA ZTMM define the post-login continuous-verification obligation without specifying an
+implementation, this thesis is positioned not merely as an incremental improvement on
+existing EER benchmarks, but as a contribution towards closing the implementation gap
+between Zero Trust policy mandates and deployable behavioural authentication mechanisms,
+with explicit attention to the under-studied threat of mid-session identity substitution
+rather than the conventional login-time threat model that dominates the existing literature.
+
+The remainder of this thesis adopts the CMU Keystroke Dynamics dataset and, where
+appropriate, the Mendeley Keystroke and Mouse Tracking (KMT) dataset as primary data
+sources, consistent with the datasets most frequently used for comparable evaluation in the
+reviewed literature \citep{tsimperidis2021}, and proposes an evaluation protocol that
+explicitly simulates substitution events rather than relying solely on fixed-window
+login-style testing, in direct response to the methodological limitation identified in
+Section~\ref{sec:synthesis}.
+
+% ══════════════════════════════════════════════════════════════════════════════
+%  BIBLIOGRAPHY
+% ══════════════════════════════════════════════════════════════════════════════
+\bibliographystyle{apalike}
+\bibliography{main}
+
+\end{document}

@@ -1,0 +1,4 @@
+split,n_windows,n_legitimate,n_impersonator
+train,14136,9896,4240
+val,3030,2121,909
+test,3030,2121,909
