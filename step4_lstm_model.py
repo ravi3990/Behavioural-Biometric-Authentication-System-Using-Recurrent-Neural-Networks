@@ -8,14 +8,36 @@ each with early stopping / LR scheduling / class balancing, evaluates
 EER/FAR/FRR/detection latency, and dumps plots + a results csv.
 
 pip install tensorflow scikit-learn matplotlib seaborn
+
+macOS note: TensorFlow is imported FIRST (before numpy/pandas/sklearn/
+matplotlib) and runs on CPU by default. Importing it after the other
+scientific libraries, or using the Metal GPU plugin with LSTMs, can
+cause "zsh: segmentation fault". Set STEP4_USE_GPU=1 to opt back in.
 """
 
 from __future__ import annotations
 
 import os
+
+# These must be set before TensorFlow is imported.
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")   # tolerate duplicate OpenMP runtimes
+
+import tensorflow as tf   # keep this ahead of numpy/pandas/sklearn/matplotlib
+
+if os.environ.get("STEP4_USE_GPU", "0") != "1":
+    try:
+        tf.config.set_visible_devices([], "GPU")
+        print("[Step4] running on CPU (set STEP4_USE_GPU=1 to use GPU)")
+    except Exception as e:
+        print(f"[Step4] could not disable GPU: {e}")
+
 import warnings
 import numpy as np
 import pandas as pd
+
+import matplotlib
+matplotlib.use("Agg")                 # no GUI backend, plots are only saved to disk
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -24,15 +46,14 @@ from sklearn.metrics import (roc_curve, confusion_matrix,
                               classification_report, roc_auc_score)
 from sklearn.utils.class_weight import compute_class_weight
 
-warnings.filterwarnings("ignore")
-
-import tensorflow as tf
 from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, Dense, Dropout, BatchNormalization
+from tensorflow.keras.layers import Input, LSTM, Dense, Dropout, BatchNormalization
 from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau, ModelCheckpoint
 from tensorflow.keras.optimizers import Adam
 
-tf.random.set_seed(42)
+warnings.filterwarnings("ignore")
+
+tf.keras.utils.set_random_seed(42)    # seeds python, numpy and tensorflow together
 np.random.seed(42)
 
 DATA_DIR = "data/processed"
@@ -99,8 +120,9 @@ def build_lstm(input_shape, name="LSTM_CAE"):
     # 2 LSTM layers -> dense -> sigmoid trust score
     # output near 1 = legit, near 0 = anomaly
     model = Sequential(name=name)
+    model.add(Input(shape=input_shape, name="input"))
 
-    model.add(LSTM(128, input_shape=input_shape, return_sequences=True, name="lstm_1"))
+    model.add(LSTM(128, return_sequences=True, name="lstm_1"))
     model.add(Dropout(0.3, name="drop_1"))
 
     model.add(LSTM(64, return_sequences=False, name="lstm_2"))
@@ -306,6 +328,7 @@ def plot_confusion_matrix(y_true, y_scores, threshold, model_name):
 
 def main():
     print("Step 4: LSTM training and evaluation")
+    print(f"tensorflow {tf.__version__}, numpy {np.__version__}")
 
     X_train, X_val, X_test, y_train, y_val, y_test, feature_names = load_data()
     modality_indices = get_modality_indices(feature_names)
@@ -327,9 +350,9 @@ def main():
 
         print(f"\n--- {variant_name} ({len(feat_idx)} features) ---")
 
-        X_tr = X_train[:, :, feat_idx]
-        X_vl = X_val[:, :, feat_idx]
-        X_te = X_test[:, :, feat_idx]
+        X_tr = np.ascontiguousarray(X_train[:, :, feat_idx], dtype=np.float32)
+        X_vl = np.ascontiguousarray(X_val[:, :, feat_idx], dtype=np.float32)
+        X_te = np.ascontiguousarray(X_test[:, :, feat_idx], dtype=np.float32)
 
         model_name = variant_name.lower().replace(" ", "_").replace("-", "")
         model = build_lstm(input_shape=(X_tr.shape[1], len(feat_idx)), name=model_name)

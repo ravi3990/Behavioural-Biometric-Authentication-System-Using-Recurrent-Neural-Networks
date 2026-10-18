@@ -23,6 +23,9 @@ Known limitations:
   3. Mouse features get tiled identically across all timesteps within a
      window (KMT windows are 30s aggregates, not per-rep), so the LSTM
      doesn't see real mouse temporal variation inside one window.
+
+Extra outputs (for step 6):
+  data/processed/subj_{train,val,test}.npy - owner subject id of each window
 """
 
 import os
@@ -401,6 +404,10 @@ def main():
     ks_feature_names = ks_feature_cols + [f"dev_{c}" for c in ks_feature_cols]
 
     splits = stratified_split_with_subjects(X_ks_combined, y, subjects, train_ratio=TRAIN_RATIO, val_ratio=VAL_RATIO)
+
+    # save the owner subject id of every window so step 6 can build per-subject sessions
+    for _name, (_, _, _subj) in splits.items():
+        np.save(f"{OUTPUT_DIR}/subj_{_name}.npy", np.array(_subj, dtype=str))
 
     if mouse_pools is not None:
         print("attaching mouse features per split...")
